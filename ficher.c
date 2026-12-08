@@ -1,6 +1,7 @@
-// #include <stdlib.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <assert.h>
+#include <time.h>
 #include "src/NN.h"
 
 int ParseData(char *filename, double X[], double Y[]){
@@ -51,7 +52,7 @@ int main(int argc, char *argv[]){
 	double TestX[30][4];
 	double TestY[30][3];
 
-	int count = ParseData("data/iris.csv", ParsedX, ParsedY);
+	int count = ParseData("data/iris.csv", &ParsedX[0][0], &ParsedY[0][0]);
 	printf("Records parsed: %d\n", count);
 	int j = 0, k = 0;
 
@@ -80,9 +81,9 @@ int main(int argc, char *argv[]){
 	}
 
 	printf("Train:Test = %d:%d\n", j, k);
-	printf("Validation accuracy before training: %.3f%%\n", Accuracy(&Net, TestX, TestY, k));
-	TrainGD(&Net, TrainX, TrainY, j, 1000, 3e-2);
-	printf("Validation accuracy after training: %.3f%%\n", Accuracy(&Net, TestX, TestY, k));
+	printf("Validation accuracy before training: %.3f%%\n", Accuracy(&Net, &TestX[0][0], &TestY[0][0], k));
+	TrainGD(&Net, &TrainX[0][0], &TrainY[0][0], j, 1000, 3e-2);
+	printf("Validation accuracy after training: %.3f%%\n", Accuracy(&Net, &TestX[0][0], &TestY[0][0], k));
 
 	double X[4];
 	double Y[3];
