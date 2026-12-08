@@ -11,4 +11,12 @@ NN.h - заголовочный файл, содержащий объявлен�
 NN.c - файл определений
 
 ## Как собрать
-gcc
+gcc -O3 .\ficher.c .\src\*.c 
+
+## Пример работы (ficher.c)
+```text
+Records parsed: 150
+Train:Test = 120:30
+Validation accuracy before training: 33.333%
+Validation accuracy after training: 96.667%
+```
